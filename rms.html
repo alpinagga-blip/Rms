@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Kamu ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+
+    overflow: hidden;
+}
+
+/* KARTU */
+.card {
+    width: 90%;
+    max-width: 400px;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,0.95);
+
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+
+    position: relative;
+    z-index: 10;
+}
+
+.heart {
+    font-size: 70px;
+
+    animation: denyut 1s infinite;
+}
+
+h1 {
+    color: #ff4f81;
+}
+
+p {
+    color: #555;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 30px;
+
+    background: #ff4f81;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#pesan {
+    display: none;
+
+    margin-top: 20px;
+
+    color: #ff4f81;
+
+    font-weight: bold;
+
+    line-height: 1.6;
+}
+
+/* HUJAN LOVE */
+.love {
+    position: fixed;
+
+    top: -50px;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    animation: jatuh linear forwards;
+}
+
+@keyframes jatuh {
+
+    0% {
+        transform:
+            translateY(-50px)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+/* JANTUNG BESAR */
+@keyframes denyut {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">❤️</div>
+
+    <h1>Untuk Kamu 💕</h1>
+
+    <p>
+        Hai kamu 👋
+        <br><br>
+
+        Terima kasih sudah hadir
+        dan menjadi seseorang yang berarti
+        dalam hidupku. ❤️
+
+        <br><br>
+
+        Semoga kita bisa terus
+        saling mendukung dan membuat
+        banyak kenangan indah bersama.
+    </p>
+
+    <button id="tombol">
+        Klik di sini 💌
+    </button>
+
+    <div id="pesan">
+
+        ❤️ Aku sayang kamu ❤️
+
+        <br><br>
+
+        Jangan lupa senyum hari ini ya :)
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* TOMBOL */
+
+const tombol = document.getElementById("tombol");
+
+const pesan = document.getElementById("pesan");
+
+tombol.addEventListener("click", function() {
+
+    pesan.style.display = "block";
+
+    tombol.innerHTML = "Sudah terbuka ❤️";
+
+});
+
+
+/* HUJAN LOVE */
+
+function buatLove() {
+
+    const love = document.createElement("div");
+
+    love.className = "love";
+
+    const bentukLove = [
+        "❤️",
+        "💗",
+        "💖",
+        "💕",
+        "💓",
+        "💞",
+        "💘"
+    ];
+
+    love.innerHTML =
+        bentukLove[
+            Math.floor(
+                Math.random() * bentukLove.length
+            )
+        ];
+
+    /* Posisi horizontal random */
+
+    love.style.left =
+        Math.random() * 100 + "vw";
+
+
+    /* Ukuran random */
+
+    const ukuran =
+        15 + Math.random() * 25;
+
+    love.style.fontSize =
+        ukuran + "px";
+
+
+    /* Kecepatan jatuh random */
+
+    const kecepatan =
+        3 + Math.random() * 5;
+
+    love.style.animationDuration =
+        kecepatan + "s";
+
+
+    document.body.appendChild(love);
+
+
+    /* Hapus setelah selesai */
+
+    setTimeout(function() {
+
+        love.remove();
+
+    }, 9000);
+
+}
+
+
+/* Buat love setiap 150ms */
+
+setInterval(buatLove, 150);
+
+</script>
+
+</body>
+</html>
